@@ -26,6 +26,7 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -36,6 +37,7 @@ import com.diecastgarage.ui.screens.CarDetailScreen
 import com.diecastgarage.ui.screens.GarageScreen
 import com.diecastgarage.ui.screens.HomeScreen
 import com.diecastgarage.ui.screens.ProfileScreen
+import com.diecastgarage.scan.ScanScreen
 import com.diecastgarage.ui.screens.SearchScreen
 import com.diecastgarage.ui.theme.Ground
 import com.diecastgarage.ui.theme.Ink
@@ -56,12 +58,25 @@ private enum class Dest(val label: String, val icon: ImageVector) {
 @Composable
 fun DieCastApp() {
     var dest by remember { mutableStateOf(Dest.Home) }
+    var scanning by rememberSaveable { mutableStateOf(false) }
     val detail = remember { mutableStateListOf<String>() }
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
 
     BackHandler(enabled = detail.isNotEmpty() || dest != Dest.Home) {
         if (detail.isNotEmpty()) detail.removeAt(detail.lastIndex) else dest = Dest.Home
+    }
+
+    if (scanning) {
+        ScanScreen(
+            onClose = { scanning = false },
+            onConfirmed = { name ->
+                scanning = false
+                // Saving to the garage arrives with the garage database step; for now just acknowledge.
+                scope.launch { snackbar.showSnackbar("$name noted. Saving to your garage comes with the garage database step.") }
+            },
+        )
+        return
     }
 
     val inDetail = detail.isNotEmpty()
@@ -71,7 +86,7 @@ fun DieCastApp() {
         floatingActionButton = {
             if (!inDetail) {
                 ExtendedFloatingActionButton(
-                    onClick = { scope.launch { snackbar.showSnackbar("The scanner is the next build step.") } },
+                    onClick = { scanning = true },
                     containerColor = Track, contentColor = Ink,
                     shape = RoundedCornerShape(18.dp),
                     elevation = FloatingActionButtonDefaults.elevation(4.dp),
