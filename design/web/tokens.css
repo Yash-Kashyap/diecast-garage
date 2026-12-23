@@ -1,0 +1,110 @@
+/*
+  DieCast Garage design tokens (web).
+  Shared source of truth for the website (Astro + Tailwind 4) and the reference for the
+  Android Compose theme in design/android/. Light theme only for v1.
+  Plain CSS custom properties so the prototype runs without a build. In the Astro site,
+  import this file, then expose the colours to Tailwind 4 utilities with a
+  `@theme inline { --color-track: var(--color-track); ... }` block.
+*/
+
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("./fonts/archivo-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+20B9, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("./fonts/archivo-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Archivo";
+  font-style: italic;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("./fonts/archivo-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+20B9, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Archivo";
+  font-style: italic;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("./fonts/archivo-italic-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  /* Ground and surfaces (Material roles: background, surface, surface-container, outline) */
+  --color-ground: #F4F4F2;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #EDEDE9;      /* surface-container: image wells, inputs on white */
+  --color-outline: #D6D6D0;
+  --color-outline-soft: #E6E6E1;
+  --color-ink: #141414;            /* on-surface */
+  --color-ink-2: #55554F;          /* on-surface-variant, 6.9:1 on ground */
+
+  /* Primary action: classic orange track. Text on it is always ink, never white. */
+  --color-track: #FF6B1A;
+  --color-track-press: #E85A0C;
+  --color-on-track: #141414;
+  --color-track-soft: #FFE6D6;     /* primary-container */
+  --color-on-track-soft: #7A2E00;
+
+  /* Rare only: Treasure Hunt / Super Treasure Hunt. Never decoration. */
+  --color-rare: #E4002B;
+  --color-on-rare: #FFFFFF;
+  --color-rare-soft: #FFE1E6;
+
+  /* Links, selection, focus */
+  --color-link: #0049FF;
+  --color-link-soft: #E3EBFF;
+
+  /* Status */
+  --color-ok: #0E7A43;
+  --color-ok-soft: #DDF3E6;
+  --color-warn: #8A5300;
+  --color-warn-soft: #FFF0D1;
+  --color-error: #B3261E;
+  --color-error-soft: #F9DEDC;
+
+  /* Series card colours (data colours for blister cards; red is excluded on purpose) */
+  --color-card-mainline: #1E4FD8;
+  --color-card-teal: #0B7F77;
+  --color-card-purple: #6A3FD0;
+  --color-card-green: #2C7A35;
+  --color-card-yellow: #F2B705;   /* text on yellow is ink */
+  --color-card-black: #1B1B1B;
+  --color-card-silver: #6F757E;
+
+  /* Type */
+  --font-display: "Archivo", system-ui, sans-serif;  /* 900 italic uppercase */
+  --font-body: "Archivo", system-ui, sans-serif;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-card-top: 22px;         /* blister card top corners */
+  --radius-pill: 999px;
+
+  /* Spacing base 4px; screen gutter 20px on phone, 32px on desktop */
+  --spacing: 4px;
+
+  /* Elevation: offset + soft blur only */
+  --shadow-1: 0 1px 2px rgb(20 20 20 / 0.06), 0 1px 3px rgb(20 20 20 / 0.06);
+  --shadow-2: 0 4px 12px rgb(20 20 20 / 0.10), 0 2px 4px rgb(20 20 20 / 0.06);
+  --shadow-fab: 0 6px 16px rgb(232 90 12 / 0.30), 0 2px 4px rgb(20 20 20 / 0.12);
+
+  /* Motion: Material standard / emphasized-decelerate */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-short: 150ms;
+  --dur-medium: 300ms;
+}

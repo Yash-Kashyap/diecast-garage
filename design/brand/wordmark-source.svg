@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 40" width="300" height="40">
+  <title>DieCast Garage</title>
+  <!-- Original wordmark. Set in Archivo Black Italic; outline the text before final export so the font is not required. -->
+  <text x="0" y="26" font-family="Archivo, sans-serif" font-size="28" font-style="italic" font-weight="900" letter-spacing="-0.3" fill="#141414">DIECAST <tspan fill="#FF6B1A">GARAGE</tspan></text>
+  <path d="M4 33h178l-3 5H1Z" fill="#FF6B1A"/>
+</svg>

@@ -1,0 +1,338 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-23T00:00:00Z",
+  "title": "Design System: DieCast Garage",
+  "extensions": {
+    "colorMeta": {
+      "track": {
+        "role": "primary",
+        "displayName": "Track Orange",
+        "canonical": "#FF6B1A",
+        "tonalRamp": [
+          "#3D1400",
+          "#6B2500",
+          "#A33A00",
+          "#E85A0C",
+          "#FF6B1A",
+          "#FF9A62",
+          "#FFC7A6",
+          "#FFE6D6"
+        ]
+      },
+      "link": {
+        "role": "secondary",
+        "displayName": "Electric Blue",
+        "canonical": "#0049FF",
+        "tonalRamp": [
+          "#001A5C",
+          "#00268A",
+          "#0033B3",
+          "#0049FF",
+          "#4D7DFF",
+          "#8FADFF",
+          "#C2D3FF",
+          "#E3EBFF"
+        ]
+      },
+      "rare": {
+        "role": "tertiary",
+        "displayName": "Hot Wheels Red (rare only)",
+        "canonical": "#E4002B",
+        "tonalRamp": [
+          "#3D000B",
+          "#7A0017",
+          "#B00022",
+          "#E4002B",
+          "#FF4D6A",
+          "#FF8FA1",
+          "#FFC2CC",
+          "#FFE1E6"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#141414",
+        "tonalRamp": [
+          "#141414",
+          "#2A2A27",
+          "#55554F",
+          "#9A9A94",
+          "#D6D6D0",
+          "#E6E6E1",
+          "#EDEDE9",
+          "#F4F4F2"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Zinc Ground",
+        "canonical": "#F4F4F2"
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "White Surface",
+        "canonical": "#FFFFFF"
+      },
+      "surface-2": {
+        "role": "neutral",
+        "displayName": "Surface 2",
+        "canonical": "#EDEDE9"
+      },
+      "card-mainline": {
+        "role": "data",
+        "displayName": "Mainline Card Blue",
+        "canonical": "#1E4FD8",
+        "tonalRamp": [
+          "#0A1A4A",
+          "#112C7A",
+          "#173DA8",
+          "#1E4FD8",
+          "#5A7FE4",
+          "#91A9EE",
+          "#C4D2F7",
+          "#E6ECFC"
+        ]
+      },
+      "card-yellow": {
+        "role": "data",
+        "displayName": "Yellow Card (ink text)",
+        "canonical": "#F2B705"
+      },
+      "card-black": {
+        "role": "data",
+        "displayName": "Black Card (Premium in Compose)",
+        "canonical": "#1B1B1B"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Archivo 900 italic uppercase; screen statements. Compose displaySmall 34sp."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Screen titles and hero card name. Compose headlineMedium 26sp/28sp."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card titles and the Scan FAB label; card names at 15px. Compose titleLarge 18sp/21sp."
+      },
+      "section": {
+        "displayName": "Section",
+        "purpose": "Uppercase tracked section headings that name the content below. Compose titleSmall."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text, tabular figures. Compose bodyLarge 16sp/23sp."
+      },
+      "body-sm": {
+        "displayName": "Body small",
+        "purpose": "Secondary text in ink-2. Compose bodyMedium."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Button labels. Compose labelLarge 15sp."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Disclaimers and meta lines. Compose bodySmall."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Toy numbers, tabular tracked caps. Compose CodeStyle."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-1",
+        "value": "0 1px 2px rgb(20 20 20 / 0.06), 0 1px 3px rgb(20 20 20 / 0.06)",
+        "purpose": "Blister card bodies and collector-number badges."
+      },
+      {
+        "name": "shadow-2",
+        "value": "0 4px 12px rgb(20 20 20 / 0.10), 0 2px 4px rgb(20 20 20 / 0.06)",
+        "purpose": "Snackbar."
+      },
+      {
+        "name": "shadow-fab",
+        "value": "0 6px 16px rgb(232 90 12 / 0.30), 0 2px 4px rgb(20 20 20 / 0.12)",
+        "purpose": "Scan FAB only."
+      },
+      {
+        "name": "shadow-sheet",
+        "value": "0 -8px 24px rgb(20 20 20 / 0.12)",
+        "purpose": "Bottom sheets."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.2, 0, 0, 1)",
+        "purpose": "Material standard easing for state changes."
+      },
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Emphasized decelerate; bc-drop."
+      },
+      {
+        "name": "dur-short",
+        "value": "150ms",
+        "purpose": "Hover, press, background changes."
+      },
+      {
+        "name": "dur-medium",
+        "value": "300ms",
+        "purpose": "Medium transitions."
+      },
+      {
+        "name": "bc-drop",
+        "value": "520ms ease-out-expo; from translateY(-28px) rotate(-4deg) opacity 0, 60% translateY(3px) rotate(1deg), to none; origin 50% 0",
+        "purpose": "Signature: a newly added car drops onto the wall like a card hung on a peg."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transition and animation durations 0.01ms",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "390px reference phone; navigation bar + extended FAB"
+      },
+      {
+        "name": "expanded",
+        "value": "1280px reference desktop web; 96px navigation rail"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one track-orange action per view; ink text.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Get started</button>",
+      "css": ".ds-btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:0 20px; border-radius:999px; border:0; cursor:pointer; font:800 15px/1 Archivo, system-ui, sans-serif; transition:background 150ms cubic-bezier(0.2,0,0,1), transform 150ms cubic-bezier(0.2,0,0,1); } .ds-btn:active { transform:scale(0.98); } .ds-btn:focus-visible { outline:3px solid #0049FF; outline-offset:2px; } .ds-btn-primary { background:#FF6B1A; color:#141414; } .ds-btn-primary:hover { background:#E85A0C; }"
+    },
+    {
+      "name": "Tonal Button",
+      "kind": "button",
+      "refersTo": "button-tonal",
+      "description": "Secondary actions beside or instead of the orange one.",
+      "html": "<button class=\"ds-btn-tonal\">Find it</button>",
+      "css": ".ds-btn-tonal { display:inline-flex; align-items:center; min-height:48px; padding:0 20px; border-radius:999px; border:0; cursor:pointer; background:#EDEDE9; color:#141414; font:800 15px/1 Archivo, system-ui, sans-serif; transition:background 150ms cubic-bezier(0.2,0,0,1); } .ds-btn-tonal:hover { background:#E2E2DD; } .ds-btn-tonal:active { transform:scale(0.98); } .ds-btn-tonal:focus-visible { outline:3px solid #0049FF; outline-offset:2px; }"
+    },
+    {
+      "name": "Text Button",
+      "kind": "button",
+      "refersTo": "button-text",
+      "description": "Blue text action, also snackbar actions.",
+      "html": "<button class=\"ds-btn-text\">I already have an account</button>",
+      "css": ".ds-btn-text { min-height:48px; padding:0 12px; border:0; border-radius:999px; background:transparent; color:#0049FF; font:800 15px/1 Archivo, system-ui, sans-serif; cursor:pointer; } .ds-btn-text:hover { background:#E3EBFF; } .ds-btn-text:active { transform:scale(0.98); } .ds-btn-text:focus-visible { outline:3px solid #0049FF; outline-offset:2px; }"
+    },
+    {
+      "name": "Scan FAB",
+      "kind": "button",
+      "refersTo": "fab-scan",
+      "description": "Extended FAB for the single Scan action, bottom right above the nav bar.",
+      "html": "<button class=\"ds-fab\"><svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10\"/></svg>Scan</button>",
+      "css": ".ds-fab { display:inline-flex; align-items:center; gap:10px; height:60px; padding:0 22px 0 18px; border-radius:18px; border:0; background:#FF6B1A; color:#141414; font:italic 900 18px/1 Archivo, system-ui, sans-serif; text-transform:uppercase; box-shadow:0 6px 16px rgb(232 90 12 / 0.30), 0 2px 4px rgb(20 20 20 / 0.12); cursor:pointer; transition:background 150ms cubic-bezier(0.2,0,0,1); } .ds-fab:hover { background:#E85A0C; } .ds-fab:active { transform:scale(0.98); } .ds-fab:focus-visible { outline:3px solid #0049FF; outline-offset:2px; }"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Filter chips; selected state in Link Soft with a blue stroke.",
+      "html": "<button class=\"ds-chip\">Mainline</button> <button class=\"ds-chip ds-chip-on\">Owned</button>",
+      "css": ".ds-chip { display:inline-flex; align-items:center; height:32px; padding:0 12px; border-radius:8px; border:0; background:#FFFFFF; box-shadow:inset 0 0 0 1px #D6D6D0; font:700 13px/1 Archivo, system-ui, sans-serif; color:#141414; cursor:pointer; } .ds-chip:hover { background:#EDEDE9; } .ds-chip:active { transform:scale(0.98); } .ds-chip:focus-visible { outline:3px solid #0049FF; outline-offset:2px; } .ds-chip-on { background:#E3EBFF; box-shadow:inset 0 0 0 1px #0049FF; color:#0033B3; }"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "52px white field; focus turns the border electric blue.",
+      "html": "<label class=\"ds-search\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"11\" cy=\"11\" r=\"6\"/><path d=\"M20 20l-4.5-4.5\"/></svg><input placeholder=\"Name, toy number or barcode\"></label>",
+      "css": ".ds-search { display:flex; align-items:center; gap:12px; height:52px; padding:0 8px 0 16px; background:#FFFFFF; border:1px solid #D6D6D0; border-radius:12px; color:#55554F; } .ds-search:hover { border-color:#9A9A94; } .ds-search:focus-within { border-color:#0049FF; box-shadow:0 0 0 1px #0049FF; } .ds-search input { flex:1; min-width:0; border:0; outline:0; background:transparent; font:400 16px/1 Archivo, system-ui, sans-serif; color:#141414; } .ds-search input::placeholder { color:#55554F; }"
+    },
+    {
+      "name": "Navigation Bar",
+      "kind": "nav",
+      "refersTo": "nav-item-active",
+      "description": "Material navigation bar, four destinations; active item in a Track Soft pill.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-item ds-on\" href=\"#\"><span class=\"ds-pill\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M4 10l8-6 8 6v10h-5v-6H9v6H4z\"/></svg></span>Home</a><a class=\"ds-nav-item\" href=\"#\"><span class=\"ds-pill\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"11\" cy=\"11\" r=\"6\"/><path d=\"M20 20l-4.5-4.5\"/></svg></span>Search</a><a class=\"ds-nav-item\" href=\"#\"><span class=\"ds-pill\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"4\" y=\"5\" width=\"16\" height=\"14\" rx=\"2\"/><path d=\"M4 11h16\"/></svg></span>Garage</a><a class=\"ds-nav-item\" href=\"#\"><span class=\"ds-pill\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 20c1-4 4-6 8-6s7 2 8 6\"/></svg></span>Profile</a></nav>",
+      "css": ".ds-nav { display:flex; justify-content:space-around; height:80px; padding:12px 8px 16px; background:#FFFFFF; border-top:1px solid #E6E6E1; } .ds-nav-item { flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; font:700 12px/1 Archivo, system-ui, sans-serif; color:#55554F; text-decoration:none; } .ds-nav-item:hover { color:#141414; } .ds-nav-item:focus-visible { outline:3px solid #0049FF; outline-offset:2px; border-radius:6px; } .ds-pill { width:64px; height:32px; border-radius:16px; display:grid; place-items:center; } .ds-nav-item:active .ds-pill { background:#EDEDE9; } .ds-on { color:#141414; } .ds-on .ds-pill { background:#FFE6D6; color:#7A2E00; }"
+    },
+    {
+      "name": "Blister Card",
+      "kind": "card",
+      "refersTo": "blister-card",
+      "description": "Signature component: every car on its own retail card. Variants default, rare, missing, hero.",
+      "html": "<div class=\"ds-grid\"><a class=\"ds-bc\" href=\"#\"><span class=\"ds-tab\"></span><span class=\"ds-num\">3/10</span><span class=\"ds-body\"><span class=\"ds-bubble\"><svg viewBox=\"0 0 200 80\" width=\"82%\"><path d=\"M20 56c0-10 8-14 22-16l28-16h50l26 16c18 2 34 6 34 16v4H20z\" fill=\"#E4002B\"/><circle cx=\"58\" cy=\"60\" r=\"11\" fill=\"#141414\"/><circle cx=\"148\" cy=\"60\" r=\"11\" fill=\"#141414\"/></svg></span><span class=\"ds-tn\">HTB12</span><span class=\"ds-name\">Skyline GT-R</span><span class=\"ds-series\">HW J-Imports</span></span></a><a class=\"ds-bc ds-rare\" href=\"#\"><span class=\"ds-tab\"></span><span class=\"ds-num\">TH</span><span class=\"ds-body\"><span class=\"ds-bubble\"><svg viewBox=\"0 0 200 80\" width=\"82%\"><path d=\"M20 56c0-10 8-14 22-16l28-16h50l26 16c18 2 34 6 34 16v4H20z\" fill=\"#F2B705\"/><circle cx=\"58\" cy=\"60\" r=\"11\" fill=\"#141414\"/><circle cx=\"148\" cy=\"60\" r=\"11\" fill=\"#141414\"/></svg></span><span class=\"ds-tn\">HCT41</span><span class=\"ds-name\">Treasure Hunt</span><span class=\"ds-series\">Mainline</span></span></a><a class=\"ds-bc ds-missing\" href=\"#\"><span class=\"ds-tab\"></span><span class=\"ds-num\">8/10</span><span class=\"ds-body\"><span class=\"ds-bubble\"><svg viewBox=\"0 0 200 80\" width=\"82%\"><path d=\"M20 56c0-10 8-14 22-16l28-16h50l26 16c18 2 34 6 34 16v4H20z\" fill=\"#55554F\"/><circle cx=\"58\" cy=\"60\" r=\"11\" fill=\"#141414\"/><circle cx=\"148\" cy=\"60\" r=\"11\" fill=\"#141414\"/></svg></span><span class=\"ds-tn\">HKG90</span><span class=\"ds-name\">Civic EG</span><span class=\"ds-series\">HW J-Imports</span></span></a></div>",
+      "css": ".ds-grid { display:grid; grid-template-columns:repeat(3, 170px); gap:14px 12px; } .ds-bc { --card:#1E4FD8; --on:#FFFFFF; position:relative; display:flex; flex-direction:column; padding-top:14px; color:var(--on); text-decoration:none; font-family:Archivo, system-ui, sans-serif; transition:transform 150ms cubic-bezier(0.2,0,0,1); } .ds-bc:hover { transform:translateY(-2px); } .ds-bc:active { transform:scale(0.98); } .ds-bc:focus-visible { outline:3px solid #0049FF; outline-offset:2px; border-radius:22px; } .ds-body { display:flex; flex-direction:column; gap:2px; background:var(--card); border-radius:22px 22px 12px 12px; padding:18px 10px 12px; box-shadow:0 1px 2px rgb(20 20 20 / 0.06), 0 1px 3px rgb(20 20 20 / 0.06); } .ds-tab { position:absolute; top:0; left:50%; width:46%; height:24px; transform:translateX(-50%); background:var(--card); border-radius:12px 12px 0 0; } .ds-tab::after { content:''; position:absolute; left:50%; top:8px; width:30px; height:8px; transform:translateX(-50%); border-radius:4px; background:#F4F4F2; } .ds-num { position:absolute; top:4px; right:8px; z-index:1; min-width:38px; height:38px; border-radius:50%; display:grid; place-items:center; background:#FFFFFF; color:#141414; font:italic 900 12px/1 Archivo, system-ui, sans-serif; font-variant-numeric:tabular-nums; box-shadow:0 1px 2px rgb(20 20 20 / 0.06), 0 1px 3px rgb(20 20 20 / 0.06); } .ds-bubble { position:relative; display:grid; place-items:center; aspect-ratio:16/10; border-radius:14px; margin-bottom:8px; overflow:hidden; background:linear-gradient(180deg, rgb(255 255 255 / 0.96), rgb(255 255 255 / 0.84)); } .ds-bubble::after { content:''; position:absolute; inset:0; background:linear-gradient(115deg, transparent 0 18%, rgb(255 255 255 / 0.75) 22%, transparent 34% 100%); } .ds-tn { font:800 11px/1.1 Archivo, system-ui, sans-serif; letter-spacing:0.08em; } .ds-name { font:italic 900 15px/1.1 Archivo, system-ui, sans-serif; text-transform:uppercase; } .ds-series { font:600 12px/1.2 Archivo, system-ui, sans-serif; } .ds-rare { --card:#E4002B; } .ds-missing { --on:#55554F; } .ds-missing .ds-body, .ds-missing .ds-tab { background:#FFFFFF; box-shadow:inset 0 0 0 2px #D6D6D0; } .ds-missing .ds-bubble { background:#EDEDE9; } .ds-missing svg { opacity:0.35; filter:grayscale(1); }"
+    },
+    {
+      "name": "Series Progress Track",
+      "kind": "custom",
+      "refersTo": "track",
+      "description": "Skewed segments for series completion; filled in track orange.",
+      "html": "<div><div class=\"ds-track\"><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i></i><i></i><i></i></div><div class=\"ds-track-label\"><span>HW J-Imports</span><span>7 of 10</span></div></div>",
+      "css": ".ds-track { display:flex; gap:3px; height:10px; width:320px; } .ds-track i { flex:1; border-radius:2px; background:#D6D6D0; transform:skewX(-20deg); } .ds-track i.on { background:#FF6B1A; } .ds-track-label { display:flex; justify-content:space-between; width:320px; margin-top:6px; font:600 12px/1.2 Archivo, system-ui, sans-serif; color:#55554F; font-variant-numeric:tabular-nums; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Peg Wall",
+    "overview": "Every car sits on its own little retail blister card, the way a collector first meets it hanging on a shop peg. The garage reads as a wall of cards, not a database table. The ground is a light zinc, surfaces are white, and colour belongs to the cards and to exactly one orange action per view. Headings are heavy, italic and uppercase, the speed-stripe voice of the toy aisle, while body text stays plain and readable with tabular figures for counts and toy numbers.\n\nThe system refuses two looks: the dark streaming-catalogue screen and the plain grey Material list. Structure on Android is honest Material 3 (navigation bar, extended FAB, bottom sheet, snackbar, 48dp targets); the brand lives in colour, type and the blister card, not in custom controls. The website is a near-identical twin of the app built from the same tokens.\n\nLight theme only for v1. Android dark scheme is a later design task, and dynamic colour stays off so the orange never shifts with the wallpaper.",
+    "keyCharacteristics": [
+      "Light zinc ground, white surfaces, ink text; colour reserved for cards and the one primary action.",
+      "Track orange with ink (black) text for the primary action, never white text.",
+      "Blister card as the unit of every car: hang tab, collector-number badge, bubble window, toy number.",
+      "Archivo 900 italic uppercase headings over Archivo body with tabular figures.",
+      "Material 3 structure on Android, mirrored on the web."
+    ],
+    "rules": [
+      {
+        "name": "The One Orange Rule",
+        "body": "A view carries one orange action. Everything else is tonal, outline or blue text. Text on orange is always ink (#141414), never white.",
+        "section": "colors"
+      },
+      {
+        "name": "The Red Is Rare Rule",
+        "body": "Hot Wheels red (#E4002B) appears only on Treasure Hunt and Super Treasure Hunt cards and tags. It is never decoration, never an error colour (errors use #B3261E), never a series card. A car illustration's own paint colour is product data and does not count.",
+        "section": "colors"
+      },
+      {
+        "name": "The Blue Means Go-There Rule",
+        "body": "Electric blue is links, selection and focus. It is never a fill for a primary button.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do show every car on a blister card (or its `.thumb` miniature in lists), with its toy number visible.",
+      "Do keep one track-orange (#FF6B1A) action per view, with ink (#141414) text.",
+      "Do reserve Hot Wheels red (#E4002B) for Treasure Hunt and Super Treasure Hunt.",
+      "Do use electric blue (#0049FF) for links, selection and the 3px focus ring.",
+      "Do write headings in Archivo 900 italic uppercase and keep body text upright with tabular figures.",
+      "Do use Material 3 structure on Android: navigation bar with four destinations plus the extended Scan FAB, rail on expanded widths, bottom sheets, snackbars, 48dp touch targets.",
+      "Do use the app's own icon and DieCast Garage wordmark, and carry the \"Independent fan app, not affiliated with Mattel\" line on welcome and about.",
+      "Do label every buy link as an affiliate link, and show the stamped proof of what matched on every scan answer.",
+      "Do honour reduced motion."
+    ],
+    "donts": [
+      "Don't use the Hot Wheels logo, flame mark or Mattel artwork anywhere.",
+      "Don't put white text on track orange or use orange for more than one action in a view.",
+      "Don't use red as a series card colour, a decoration or an error colour.",
+      "Don't place ads in the scan flow.",
+      "Don't ship a dark theme or dynamic colour in v1.",
+      "Don't use hard offset shadows; elevation is soft blur only.",
+      "Don't turn the garage into a plain grey list or a dark catalogue grid."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "9628f2ac8c6a7a0cd748117a86929cd4416513ae9fbff47a5c613fbc6763e46f"
+  }
+}

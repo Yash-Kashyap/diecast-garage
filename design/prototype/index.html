@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DieCast Garage: screens</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400..700,0..1,0&display=block">
+<link rel="stylesheet" href="../web/tokens.css">
+<link rel="stylesheet" href="../web/components.css">
+<style>
+  /* Board layout only (not part of the product). */
+  body { background: #E2E2DD; }
+  .board-head { max-width: 1680px; margin: 0 auto; padding: 40px 40px 8px; }
+  .board-head p { max-width: 70ch; color: var(--color-ink-2); }
+  .board { display: flex; flex-wrap: wrap; gap: 48px 40px; max-width: 1680px; margin: 0 auto; padding: 24px 40px 80px; }
+  .slot { display: grid; gap: 12px; align-content: start; }
+  .slot > h2 { margin: 0; font: 800 13px/1.2 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--color-ink-2); }
+  .phone { position: relative; width: 390px; height: 844px; overflow: hidden; background: var(--color-ground); border-radius: 36px; box-shadow: 0 24px 60px rgb(20 20 20 / .18), 0 0 0 10px #1B1B1B; display: flex; flex-direction: column; }
+  .status { height: 36px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; font: 700 13px/1 var(--font-body); }
+  .status .ico { font-size: 16px; }
+  .scroll { flex: 1; overflow: hidden; padding: 0 var(--gutter); }
+  .fab-dock { position: absolute; right: 16px; bottom: 96px; }
+  .desk { width: 1280px; height: 800px; overflow: hidden; border-radius: 14px; background: var(--color-ground); box-shadow: 0 24px 60px rgb(20 20 20 / .18), 0 0 0 1px #C9C9C4; display: flex; }
+  .sample { display: inline-flex; gap: 6px; align-items: center; padding: 6px 10px; border-radius: 6px; background: var(--color-warn-soft); color: var(--color-warn); font: 700 12px/1.35 var(--font-body); }
+</style>
+</head>
+<body>
+
+<!-- Car illustrations (authored, side profile). Body colour comes from --body. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="wheels"><circle cx="48" cy="58" r="14" fill="#141414"/><circle cx="158" cy="58" r="14" fill="#141414"/><circle cx="48" cy="58" r="6" fill="#C9C9C4"/><circle cx="158" cy="58" r="6" fill="#C9C9C4"/></g>
+  </defs>
+  <symbol id="c-coupe" viewBox="0 0 200 80"><path d="M8 54C8 46 14 42 24 40L52 36 74 22C80 18 88 16 98 16H128C138 16 146 20 152 26L162 36 184 40C192 42 196 46 196 52V58H8Z" fill="var(--body,#E4002B)"/><path d="M80 24 98 20H126L146 34H72Z" fill="#A9C8E8"/><path d="M184 40H196V46H186Z" fill="#141414" opacity=".5"/><use href="#wheels"/></symbol>
+  <symbol id="c-wagon" viewBox="0 0 200 80"><path d="M8 52C8 44 14 42 22 40L46 36 62 20H160C168 20 172 24 176 30L186 40C192 44 196 48 196 54V58H8Z" fill="var(--body,#7FD1C8)"/><path d="M66 24H104V36H56ZM110 24H158L170 36H110Z" fill="#A9C8E8"/><use href="#wheels"/></symbol>
+  <symbol id="c-muscle" viewBox="0 0 200 80"><path d="M8 52C8 46 12 42 20 41L60 38 82 26H134L156 38 188 41C194 42 196 46 196 52V58H8Z" fill="var(--body,#F2B705)"/><path d="M88 30H130L146 38H80Z" fill="#A9C8E8"/><path d="M20 46H188" stroke="#141414" stroke-width="3" opacity=".35"/><use href="#wheels"/></symbol>
+  <symbol id="c-rod" viewBox="0 0 200 80"><path d="M10 50 30 44 70 42 90 28H130L136 42 190 44 192 56H10Z" fill="var(--body,#6F757E)"/><path d="M96 32H126L128 42H92Z" fill="#A9C8E8"/><rect x="148" y="30" width="28" height="12" rx="3" fill="#C9C9C4"/><rect x="152" y="24" width="6" height="8" fill="#9A9A94"/><rect x="164" y="24" width="6" height="8" fill="#9A9A94"/><use href="#wheels"/></symbol>
+  <symbol id="c-wedge" viewBox="0 0 200 80"><path d="M8 50 40 40 100 32H150L196 46V58H8Z" fill="var(--body,#1E4FD8)"/><path d="M104 36H146L160 42H96Z" fill="#A9C8E8"/><use href="#wheels"/></symbol>
+  <symbol id="c-truck" viewBox="0 0 200 80"><path d="M8 40H110V20H150L170 34 196 38V58H8Z" fill="var(--body,#2C7A35)"/><path d="M116 24H148L162 34H116Z" fill="#A9C8E8"/><use href="#wheels"/></symbol>
+</svg>
+
+<header class="board-head">
+  <a class="wordmark" href="#"><b>DieCast <span>Garage</span></b><i></i></a>
+  <h1 class="t-display" style="margin:20px 0 8px">Every v1 screen</h1>
+  <p class="t-body">Android (Material 3) and website share these screens. Phone frames are 390 × 844 and are also the mobile website (below 840 px the rail becomes the bottom bar). Frames 18 and 19 are the desktop website. <span class="sample"><span class="ico">info</span>Sample data: car names, toy numbers, counts and listings are placeholders, not real catalogue facts.</span></p>
+</header>
+
+<main class="board">
+
+<!-- 01 Onboarding -->
+<section class="slot" id="s01"><h2>01 · Welcome</h2>
+<div class="phone">
+  <div class="status"><span>12:30</span><span style="display:flex;gap:4px"><span class="ico">wifi</span><span class="ico">signal_cellular_alt</span><span class="ico">battery_full</span></span></div>
+  <div class="scroll" style="display:flex;flex-direction:column;padding-bottom:28px">
+    <div style="padding-top:20px"><a class="wordmark" href="#"><b>DieCast <span>Garage</span></b><i></i></a></div>
+    <div style="position:relative;height:330px;margin:24px 0 8px">
+      <article class="bc bc--black" style="position:absolute;left:6px;top:46px;width:168px;transform:rotate(-8deg)"><div class="bc-tab"></div><span class="bc-num">2/5</span><div class="bc-body"><div class="bc-bubble"><svg class="car" viewBox="0 0 200 80" style="--body:#C9C9C4"><use href="#c-rod"/></svg></div><div class="bc-meta"><span class="bc-tn">HCV04</span><p class="bc-name">Bone Shaker</p><span class="bc-series">Premium</span></div></div></article>
+      <article class="bc bc--rare" style="position:absolute;right:4px;top:30px;width:168px;transform:rotate(7deg)"><div class="bc-tab"></div><span class="bc-num">TH</span><div class="bc-body"><div class="bc-bubble"><svg class="car" viewBox="0 0 200 80" style="--body:#F2B705"><use href="#c-muscle"/></svg></div><div class="bc-meta"><span class="bc-tn">HKJ19</span><p class="bc-name">Custom Camaro</p><span class="bc-series">Treasure Hunt</span></div></div></article>
+      <article class="bc" style="position:absolute;left:96px;top:96px;width:186px"><div class="bc-tab"></div><span class="bc-num">3/10</span><div class="bc-body"><div class="bc-bubble"><svg class="car" viewBox="0 0 200 80" style="--body:#E4002B"><use href="#c-coupe"/></svg></div><div class="bc-meta"><span class="bc-tn">HTB12</span><p class="bc-name">Skyline GT‑R</p><span class="bc-series">HW J-Imports</span></div></div></article>
+    </div>
+    <h1 class="t-display" style="margin:0">Your collection, card by card.</h1>
+    <p class="t-body" style="margin:12px 0 0;color:var(--color-ink-2)">Scan the card in the shop. Know in seconds if you already own it.</p>
+    <div style="flex:1"></div>
+    <button class="btn btn-primary btn-lg btn-block">Get started</button>
+    <button class="btn btn-text btn-block" style="margin-top:6px">I already have an account</button>
+    <p class="t-caption" style="text-align:center;margin:10px 0 0">Independent fan app. Not affiliated with Mattel.<br>Hot Wheels is a trademark of Mattel.</p>
+  </div>
+</div></section>
+
+<!-- 02 Sign in -->
+<section class="slot" id="s02"><h2>02 · Sign in</h2>
+<div class="phone">
+  <div class="status"><span>12:30</span><span style="display:flex;gap:4px"><span class="ico">wifi</span><span class="ico">signal_cellular_alt</span><span class="ico">battery_full</span></span></div>
+  <div class="appbar"><button class="icon-btn" aria-label="Back"><span class="ico">arrow_back</span></button></div>
+  <div class="scroll" style="display:flex;flex-direction:column;padding-bottom:28px">
+    <h1 class="t-headline" style="margin:4px 0 8px">Save your garage</h1>
+    <p class="t-body-sm" style="margin:0 0 24px">Sign in to keep your cars on every device. You can start as a guest and sign in later. Nothing is lost.</p>
+    <button class="btn btn-outline btn-lg btn-block"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3Z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22Z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14Z"/><path fill="#EA4335" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.7 9.4 5.9 12 5.9Z"/></svg>Continue with Google</button>
+    <div style="display:flex;align-items:center;gap:12px;margin:20px 0" class="t-caption"><span style="flex:1;height:1px;background:var(--color-outline)"></span>or<span style="flex:1;height:1px;background:var(--color-outline)"></span></div>
+    <div class="field"><label for="em">Email</label><input id="em" type="email" value="collector@example.com"></div>
+    <button class="btn btn-primary btn-lg btn-block" style="margin-top:12px">Email me a sign-in link</button>
+    <div class="notice notice-quiet" style="margin-top:20px"><span class="ico">qr_code_scanner</span><span>Signed in: 60 scans a day. Guest: 30 a day.</span></div>
+    <div style="flex:1"></div>
+    <button class="btn btn-text btn-block">Continue as guest</button>
+    <p class="t-caption" style="text-align:center;margin:8px 0 0">You must be 13 or older. By continuing you agree to the <a href="#">Terms</a> and <a href="#">Privacy policy</a>.</p>
+  </div>
+</div></section>
+
+<!-- 03 Home -->
+<section class="slot" id="s03"><h2>03 · Home</h2>
+<div class="phone">
+  <div class="status"><span>12:30</span><span style="display:flex;gap:4px"><span class="ico">wifi</span><span class="ico">signal_cellular_alt</span><span class="ico">battery_full</span></span></div>
+  <div class="appbar"><a class="wordmark grow" href="#"><b>DieCast <span>Garage</span></b><i></i></a><button class="icon-btn" aria-label="Deals"><span class="ico">sell</span></button><span class="avatar">SC</span></div>
+  <div class="scroll">
+    <label class="search"><span class="ico">search</span><input placeholder="Name, toy number or barcode"></label>
+    <div class="section-head"><h2 class="t-section" style="margin:0">Recently added</h2><a href="#">My garage</a></div>
+    <div class="card-grid">
+      <article class="bc is-owned"><div class="bc-tab"></div><span class="bc-num">3/10</span><div class="bc-body"><div class="bc-bubble"><svg class="car" viewBox="0 0 200 80" style="--body:#E4002B"><use href="#c-coupe"/></svg></div><div class="bc-meta"><span class="bc-tn">HTB12</span><p class="bc-name">Skyline GT‑R (R34)</p><span class="bc-series">HW J-Imports</span></div></div></article>
+      <article class="bc"><div class="bc-tab"></div><span class="bc-num">7/10</span><div class="bc-body"><div class="bc-bubble"><svg class="car" viewBox="0 0 200 80" style="--body:#7FD1C8"><use href="#c-wagon"/></svg></div><div class="bc-meta"><span class="bc-tn">HKG81</span><p class="bc-name">'71 Datsun 510 Wagon</p><span class="bc-series">HW Wagons</span></div></div></article>
+    </div>
+    <div class="panel panel-pad" style="margin-top:20px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="t-label">HW J-Imports</span><span class="t-caption">7 of 10</span></div>
+      <div class="track" style="margin-top:10px"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+      <p class="t-body-sm" style="margin:10px 0 0">3 to go: Civic EG, Supra, Silvia S15</p>
+    </div>
+    <p class="t-body-sm" style="margin:14px 2px 0">128 cars · 14 on your wishlist · 2 series complete</p>
+  </div>
+  <div class="fab-dock"><button class="fab"><span class="ico">qr_code_scanner</span>Scan</button></div>
+  <nav class="navbar"><a class="nav-item is-on" href="#"><span class="pill"><span class="ico">home</span></span>Home</a><a class="nav-item" href="#"><span class="pill"><span class="ico">search</span></span>Search</a><a class="nav-item" href="#"><span class="pill"><span class="ico">garage</span></span>Garage</a><a class="nav-item" href="#"><span class="pill"><span class="ico">person</span></span>Profile</a></nav>
+</div></section>
+
+<!-- 04 Scan camera -->
+<section class="slot" id="s04"><h2>04 · Scan (camera)</h2>
+<div class="phone" style="background:#20201E;color:#fff">
+  <div class="status" style="color:#fff"><span>12:30</span><span style="display:flex;gap:4px"><span class="ico">wifi</span><span class="ico">signal_cellular_alt</span><span class="ico">battery_full</span></span></div>
+  <div style="position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 45%,#56564F 0%,#2B2B28 60%,#1A1A18 100%)"></div>
+  <div style="position:relative;display:flex;align-items:center;gap:8px;padding:8px 12px">
+    <button class="icon-btn" style="color:#fff" aria-label="Close"><span class="ico">close</span></button>
+    <div class="grow" style="flex:1"></div>
+    <span class="tag" style="background:rgb(0 0 0 / .45);color:#fff;height:32px;padding:0 12px">30 scans left today</span>
+    <button class="icon-btn" style="color:#fff" aria-label="Flash"><span class="ico">flash_off</span></button>
+  </div>
+  <!-- the carded car in front of the camera -->
+  <div style="position:relative;flex:1;display:grid;place-items:center">
+    <article class="bc" style="width:220px;transform:rotate(-3deg);filter:saturate(.9) brightness(.95)"><div class="bc-tab"></div><span class="bc-num">3/10</span><div class="bc-body" style="padding-bottom:40px"><div class="bc-bubble"><svg class="car" viewBox="0 0 200 80" style="--body:#E4002B"><use href="#c-coupe"/></svg></div><div class="bc-meta"><span class="bc-tn">HTB12</span><p class="bc-name">Skyline GT‑R</p></div></div></article>
+    <!-- guide frame -->
+    <svg style="position:absolute;inset:0;margin:auto" width="280" height="420" viewBox="0 0 280 420" fill="none" stroke="#FF6B1A" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M4 48V16Q4 4 16 4H48M232 4H264Q276 4 276 16V48M276 372V404Q276 416 264 416H232M48 416H16Q4 416 4 404V372"/></svg>
+  </div>
+  <div style="position:relative;padding:0 20px">
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+      <span class="tag" style="background:#DDF3E6;color:#0A5530;height:30px;padding:0 10px"><span class="ico">check</span>Barcode found</span>
+      <span class="tag" style="background:rgb(255 255 255 / .16);color:#fff;height:30px;padding:0 10px"><span class="ico">text_fields</span>Reading card text…</span>
+    </div>
+    <p style="text-align:center;margin:14px 0 0;font:600 15px/1.35 var(--font-body);color:#E6E6E1">Fit the whole card inside the frame</p>
+  </div>
+  <div style="position:relative;display:flex;align-items:center;justify-content:space-around;padding:22px 20px 34px">
+    <button class="icon-btn" style="color:#fff;width:56px;height:56px;background:rgb(255 255 255 / .12)" aria-label="Choose photo"><span class="ico">photo_library</span></button>
+    <button aria-label="Take photo" style="width:84px;height:84px;border-radius:50%;border:5px solid #FF6B1A;background:#fff;outline:4px solid rgb(0 0 0 / .3)"></button>
+    <button class="icon-btn" style="color:#fff;width:56px;height:56px;background:rgb(255 255 255 / .12)" aria-label="Type it instead"><span class="ico">keyboard</span></button>
+  </div>
+</div></section>
+
+<!-- 05 Scan result: confident -->
+<section class="slot" id="s05"><h2>05 · Scan result (match)</h2>
+<div class="phone">
+  <div class="status"><span>12:30</span><span style="display:flex;gap:4px"><span class="ico">wifi</span><span class="ico">signal_cellular_alt</span><span class="ico">battery_full</span></span></div>
+  <div class="appbar"><button class="icon-btn" aria-label="Close"><span class="ico">close</span></button><h1 class="t-title grow">It's a match</h1><button class="icon-btn" aria-label="Scan again"><span class="ico">refresh</span></button></div>
+  <div class="scroll" style="display:flex;flex-direction:column;padding-bottom:28px">
+    <article class="bc bc--hero" style="margin:4px 18px 0"><div class="bc-tab"></div><span class="bc-num">3/10</span><div class="bc-body"><div class="bc-bubble"><svg class="car" viewBox="0 0 200 80" style="--body:#E4002B"><use href="#c-coupe"/></svg></div><div class="bc-meta"><span class="bc-tn">HTB12 · 2024</span><p class="bc-name">Nissan Skyline GT‑R (BNR34)</p><span class="bc-series">HW J-Imports · Mainline</span></div></div></article>
+    <div class="proof" style="margin-top:18px"><span class="ico">verified</span><span>Matched toy number <b>HTB12</b> printed on the card</span></div>
+    <div class="notice notice-quiet" style="margin-top:10px"><span class="ico">garage</span><span>You already have <strong style="color:var(--color-ink)">2</strong> of this car in your garage.</span></div>
+    <div style="flex:1"></div>
+    <button class="btn btn-primary btn-lg btn-block"><span class="ico">add</span>Add a 3rd to garage</button>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+      <button class="btn btn-outline"><span class="ico">favorite</span>Wishlist</button>
+      <button class="btn btn-outline"><span class="ico">info</span>Details</button>
+    </div>
+    <button class="btn btn-text btn-block" style="margin-top:6px">Not this car?</button>
+  </div>
+</div></section>
+
+<!-- 06 Scan result: unsure + limits -->
+<section class="slot" id="s06"><h2>06 · Scan result (pick one)</h2>
+<div class="phone">
+  <div class="status"><span>12:30</span><span style="display:flex;gap:4px"><span class="ico">wifi</span><span class="ico">signal_cellular_alt</span><span class="ico">battery_full</span></span></div>
+  <div class="appbar"><button class="icon-btn" aria-label="Close"><span class="ico">close</span></button><h1 class="t-title grow">Which one is it?</h1></div>
+  <div class="scroll" style="display:flex;flex-direction:column;padding-bottom:28px">
+    <p class="t-body-sm" style="margin:0 0 14px">We could not read the card clearly. These are the closest cars in our catalogue.</p>
+    <ul class="list panel">
+      <li class="row"><span class="thumb"><div><svg class="car" viewBox="0 0 200 80" style="--body:#E4002B"><use href="#c-coupe"/></svg></div></span><div class="grow"><div class="title">Skyline GT‑R (BNR34)</div><div class="sub">HTB12 · 2024 · HW J-Imports</div></div><span class="ico end">chevron_right</span></li>
+      <li class="row"><span class="thumb"><div><svg class="car" viewBox="0 0 200 80" style="--body:#1E4FD8"><use href="#c-coupe"/></svg></div></span><div class="grow"><div class="title">Skyline GT‑R (BNR34)</div><div class="sub">GRX61 · 2022 · HW Turbo</div></div><span class="ico end">chevron_right</span></li>
+      <li class="row"><span class="thumb bc--black" style="--card:var(--color-card-black)"><div><svg class="car" viewBox="0 0 200 80" style="--body:#C9C9C4"><use href="#c-coupe"/></svg></div></span><div class="grow"><div class="title">Skyline GT‑R (R33)</div><div class="sub">HCJ88 · 2023 · Premium</div></div><span class="ico end">chevron_right</span></li>
+    </ul>
+    <div class="notice notice-warn" style="margin-top:16px"><span class="ico">hourglass_top</span><span>Photo matching is used up for today (15 of 15). Barcode and card text still work, and it resets at midnight.</span></div>
+    <div style="flex:1"></div>
+    <button class="btn btn-primary btn-lg btn-block"><span class="ico">photo_camera</span>Scan again</button>
+    <button class="btn btn-outline btn-block" style="margin-top:10px"><span class="ico">search</span>Search by name</button>
+  </div>
+</div></section>
+
+<!-- 07 Car detail -->
+<section class="slot" id="s07"><h2>07 · Car detail</h2>
+<div class="phone">
+  <div class="status"><span>12:30</span><span style="display:flex;gap:4px"><span class="ico">wifi</span><span class="ico">signal_cellular_alt</span><span class="ico">battery_full</span></span></div>
+  <div class="appbar"><button class="icon-btn" aria-label="Back"><span class="ico">arrow_back</span></button><div class="grow"></div><button class="icon-btn" aria-label="Add to wishlist"><span class="ico">favorite</span></button><button class="icon-btn" aria-label="Share"><span class="ico">share</span></button></div>
+  <div class="scroll">
+    <article class="bc bc--hero is-owned" style="margin:0 30px"><div class="bc-tab"></div><span class="bc-num">3/10</span><div class="bc-body"><div class="bc-bubble"><svg class="car" viewBox="0 0 200 80" style="--body:#E4002B"><use href="#c-coupe"/></svg></div><div class="bc-meta"><span class="bc-tn">HTB12 · 2024</span><p class="bc-name">Skyline GT‑R (BNR34)</p><span class="bc-series">HW J-Imports</span></div></div></article>
+    <div class="panel" style="margin-top:16px;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px">
+      <div style="flex:1"><div class="t-label">In your garage</div><div class="t-caption">1 carded · 1 loose</div></div>
+      <div class="stepper"><button aria-label="Remove one"><span class="ico">remove</span></button><output>2</output><button aria-label="Add one"><span class="ico">add</span></button></div>
+    </div>
+    <div class="section-head" style="margin-top:22px"><h2 class="t-section" style="margin:0">Buy</h2><span class="t-caption">Affiliate links</span></div>
+    <ul class="list panel">
+      <li class="row" style="min-height:60px"><span class="ico" style="color:var(--color-ink-2)">storefront</span><div class="grow"><div class="title">Amazon.in</div><div class="sub">Price shown on the store</div></div><a class="btn btn-tonal" style="min-height:48px;padding:0 16px" href="#">Open<span class="ico" style="font-size:18px">open_in_new</span></a></li>
+      <li class="row" style="min-height:60px"><span class="ico" style="color:var(--color-ink-2)">storefront</span><div class="grow"><div class="title">Flipkart</div><div class="sub">Price shown on the store</div></div><a class="btn btn-tonal" style="min-height:48px;padding:0 16px" href="#">Open<span class="ico" style="font-size:18px">open_in_new</span></a></li>
+    </ul>
+    <p class="t-caption" style="margin:8px 2px 0">We may earn a commission when you buy through these links. It does not change the price.</p>
+  </div>
+</div></section>
+
+<!-- 07b Car detail (scrolled) -->
+<section class="slot" id="s07b"><h2>07b · Car detail (scrolled)</h2>
+<div class="phone">
+  <div class="status"><span>12:30</span><span style="display:flex;gap:4px"><span class="ico">wifi</span><span class="ico">signal_cellular_alt</span><span class="ico">battery_full</span></span></div>
+  <div class="appbar"><button class="icon-btn" aria-label="Back"><span class="ico">arrow_back</span></button><h1 class="t-title grow">Skyline GT‑R (BNR34)</h1></div>
+  <div class="scroll">
+    <dl class="panel" style="margin:0;display:grid;grid-template-columns:auto 1fr;gap:0;overflow:hidden">
+      <dt class="t-body-sm" style="padding:12px 16px">Toy number</dt><dd class="t-code" style="margin:0;padding:12px 16px;text-align:right">HTB12</dd>
+      <dt class="t-body-sm" style="padding:12px 16px;border-top:1px solid var(--color-outline-soft)">Year</dt><dd class="t-label" style="margin:0;padding:12px 16px;text-align:right;border-top:1px solid var(--color-outline-soft)">2024</dd>
+      <dt class="t-body-sm" style="padding:12px 16px;border-top:1px solid var(--color-outline-soft)">Series</dt><dd class="t-label" style="margin:0;padding:12px 16px;text-align:right;border-top:1px solid var(--color-outline-soft)">HW J-Imports · 3 of 10</dd>
+      <dt class="t-body-sm" style="padding:12px 16px;border-top:1px solid var(--color-outline-soft)">Colour</dt><dd class="t-label" style="margin:0;padding:12px 16px;text-align:right;border-top:1px solid var(--color-outline-soft)">Red</dd>
+      <dt class="t-body-sm" style="padding:12px 16px;border-top:1px solid var(--color-outline-soft)">Line</dt><dd class="t-label" style="margin:0;padding:12px 16px;text-align:right;border-top:1px solid var(--color-outline-soft)">Mainline</dd>
+    </dl>
+    <div class="section-head"><h2 class="t-section" style="margin:0">Other versions</h2><a href="#">All 6</a></div>
+    <div class="card-grid">
+      <article class="bc bc--missing"><div class="bc-tab"></div><span class="bc-num">8/10</span><div class="bc-body"><div class="bc-bubble"><svg class="car" viewBox="0 0 200 80" style="--body:#1E4FD8"><use href="#c-coupe"/></svg></div><div class="bc-meta"><span class="bc-tn">GRX61 · 2022</span><p class="bc-name">Blue, HW Turbo</p></div></div></article>
+      <article class="bc bc--black"><div class="bc-tab"></div><span class="bc-num">1/5</span><div class="bc-body"><div class="bc-bubble"><svg class="car" viewBox="0 0 200 80" style="--body:#C9C9C4"><use href="#c-coupe"/></svg></div><div class="bc-meta"><span class="bc-tn">HCJ88 · 2023</span><p class="bc-name">Silver, Premium</p></div></div></article>
+    </div>
+    <div class="section-head"><h2 class="t-section" style="margin:0">Collector photos</h2><a href="#">Add photo</a></div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+      <div style="aspect-ratio:1;border-radius:12px;background:#D9D4CC;display:grid;place-items:center"><svg class="car" viewBox="0 0 200 80" style="--body:#E4002B;width:80%"><use href="#c-coupe"/></svg></div>
+      <div style="aspect-ratio:1;border-radius:12px;background:#C8D2DA;display:grid;place-items:center"><svg class="car" viewBox="0 0 200 80" style="--body:#E4002B;width:80%;transform:scaleX(-1)"><use href="#c-coupe"/></svg></div>
+      <button style="aspect-ratio:1;border-radius:12px;border:2px dashed var(--color-outline);background:var(--color-surface);display:grid;place-items:center;color:var(--color-ink-2);cursor:pointer" aria-label="Add a photo"><span class="ico" style="font-size:32px">add_a_photo</span></button>
+    </div>
+  </div>
+</div></section>
+
+<!-- 08 Search -->
+<section class="slot" id="s08"><h2>08 · Search</h2>
+<div class="phone">
+  <div class="status"><span>12:30</span><span style="display:flex;gap:4px"><span class="ico">wifi</span><span class="ico">signal_cellular_alt</span><span class="ico">battery_full</span></span></div>
+  <div class="appbar" style="padding-right:var(--gutter)"><label class="search grow" style="border-color:var(--color-link);box-shadow:0 0 0 1px var(--color-link)"><span class="ico">search</span><input value="skyline"><button class="icon-btn" style="width:40px;height:40px" aria-label="Clear"><span class="ico">close</span></button></label></div>
+  <div class="scroll">
+    <div class="chips"><button class="chip is-on"><span class="ico">check</span>Mainline</button><button class="chip">Year<span class="ico">arrow_drop_down</span></button><button class="chip">Series<span class="ico">arrow_drop_down</span></button><button class="chip">Not owned</button></div>
+    <p class="t-caption" style="margin:14px 0 10px">6 cars</p>
+    <ul class="list panel">
+      <li class="row"><span class="thumb"><div><svg class="car" viewBox="0 0 200 80" style="--body:#E4002B"><use href="#c-coupe"/></svg></div></span><div class="grow"><div class="title">Skyline GT‑R (BNR34)</div><div class="sub">HTB12 · 2024 · HW J-Imports</div></div><span class="tag tag-own">×2</span></li>
+      <li class="row"><span class="thumb"><div><svg class="car" viewBox="0 0 200 80" style="--body:#1E4FD8"><use href="#c-coupe"/></svg></div></span><div class="grow"><div class="title">Skyline GT‑R (BNR34)</div><div class="sub">GRX61 · 2022 · HW Turbo</div></div><button class="icon-btn" aria-label="Add to wishlist"><span class="ico">favorite</span></button></li>
+      <li class="row"><span class="thumb" style="--card:var(--color-rare)"><div><svg class="car" viewBox="0 0 200 80" style="--body:#F2B705"><use href="#c-coupe"/></svg></div></span><div class="grow"><div class="title">Skyline 2000 GT-R</div><div class="sub">HKJ02 · 2024 · <span style="color:var(--color-rare);font-weight:700">Treasure Hunt</span></div></div><button class="icon-btn" aria-label="Add to wishlist"><span class="ico fill" style="color:var(--color-link)">favorite</span></button></li>
+      <li class="row"><span class="thumb"><div><svg class="car" viewBox="0 0 200 80" style="--body:#6F757E"><use href="#c-coupe"/></svg></div></span><div class="grow"><div class="title">Skyline GT‑R (R32)</div><div class="sub">HCT41 · 2023 · HW Turbo</div></div><button class="icon-btn" aria-label="Add to wishlist"><span class="ico">favorite</span></button></li>
+    </ul>
+    <div class="ad" style="margin-top:12px"><span class="ico">campaign</span><span>Ad space (AdMob native). Never shown in the scan flow.</span><span class="tag tag-quiet">Ad</span></div>
+  </div>
+  <nav class="navbar"><a class="nav-item" href="#"><span class="pill"><span class="ico">home</span></span>Home</a><a class="nav-item is-on" href="#"><span class="pill"><span class="ico">search</span></span>Search</a><a class="nav-item" href="#"><span class="pill"><span class="ico">garage</span></span>Garage</a><a class="nav-item" href="#"><span class="pill"><span class="ico">person</span></span>Profile</a></nav>
+</div></section>
+
+<!-- 09 Garage -->
+<section class="slot" id="s09"><h2>09 · Garage</h2>
+<div class="phone">
+  <div class="status"><span>12:30</span><span style="display:flex;gap:4px"><span class="ico">wifi</span><span class="ico">signal_cellular_alt</span><span class="ico">battery_full</span></span></div>
+  <div style="padding:10px var(--gutter) 0"><h1 class="t-display" style="margin:0">My garage</h1><p class="t-body-sm" style="margin:6px 0 0">128 cars · 96 different castings</p></div>
+  <div class="tabs" style="margin-top:10px"><button class="tab is-on">Cars</button><button class="tab">Series</button><button class="tab">Wishlist</button></div>
+  <div class="scroll" style="padding-top:12px;padding-bottom:90px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div class="seg"><button class="is-on">Recent</button><button>Name</button><button>Year</button></div><button class="icon-btn" aria-label="Filter"><span class="ico">tune</span></button></div>
+    <div class="card-grid">
+      <article class="bc"><div class="bc-tab"></div><span class="bc-num">3/10</span><div class="bc-body"><div class="bc-bubble"><svg class="car" viewBox="0 0 200 80" style="--body:#E4002B"><use href="#c-coupe"/></svg></div><div class="bc-meta"><span class="bc-tn">HTB12</span><p class="bc-name">Skyline GT‑R</p><div class="bc-foot"><span class="tag tag-quiet">×2</span></div></div></div></article>
+      <article class="bc bc--rare"><div class="bc-tab"></div><span class="bc-num">TH</span><div class="bc-body"><div class="bc-bubble"><svg class="car" viewBox="0 0 200 80" style="--body:#F2B705"><use href="#c-muscle"/></svg></div><div class="bc-meta"><span class="bc-tn">HKJ19</span><p class="bc-name">Custom Camaro</p><div class="bc-foot"><span class="tag tag-quiet">Treasure Hunt</span></div></div></div></article>
+      <article class="bc bc--black"><div class="bc-tab"></div><span class="bc-num">2/5</span><div class="bc-body"><div class="bc-bubble"><svg class="car" viewBox="0 0 200 80" style="--body:#C9C9C4"><use href="#c-rod"/></svg></div><div class="bc-meta"><span class="bc-tn">HCV04</span><p class="bc-name">Bone Shaker</p><div class="bc-foot"><span class="tag tag-quiet">Premium</span></div></div></div></article>
+      <article class="bc"><div class="bc-tab"></div><span class="bc-num">5/5</span><div class="bc-body"><div class="bc-bubble"><svg class="car" viewBox="0 0 200 80" style="--body:#1E4FD8"><use href="#c-wedge"/></svg></div><div class="bc-meta"><span class="bc-tn">HKK42</span><p class="bc-name">Twin Mill</p><div class="bc-foot"><span class="tag tag-quiet">Loose</span></div></div></div></article>
+    </div>
+  </div>
+  <div class="fab-dock"><button class="fab"><span class="ico">qr_code_scanner</span>Scan</button></div>
+  <nav class="navbar"><a class="nav-item" href="#"><span class="pill"><span class="ico">home</span></span>Home</a><a class="nav-item" href="#"><span class="pill"><span class="ico">search</span></span>Search</a><a class="nav-item is-on" href="#"><span class="pill"><span class="ico">garage</span></span>Garage</a><a class="nav-item" href="#"><span class="pill"><span class="ico">person</span></span>Profile</a></nav>
+</div></section>
+
+<!-- 10 Series + badges -->
+<section class="slot" id="s10"><h2>10 · Garage › Series &amp; badges</h2>
+<div class="phone">
+  <div class="status"><span>12:30</span><span style="display:flex;gap:4px"><span class="ico">wifi</span><span class="ico">signal_cellular_alt</span><span class="ico">battery_full</span></span></div>
+  <div style="padding:10px var(--gutter) 0"><h1 class="t-display" style="margin:0">My garage</h1><p class="t-body-sm" style="margin:6px 0 0">2 series complete · 4 badges</p></div>
+  <div class="tabs" style="margin-top:10px"><button class="tab">Cars</button><button class="tab is-on">Series</button><button class="tab">Wishlist</button></div>
+  <div class="scroll" style="padding-top:14px">
+    <div class="panel panel-pad"><div style="display:flex;justify-content:space-between;align-items:center"><span class="t-label">HW J-Imports 2024</span><span class="t-caption">7 / 10</span></div><div class="track" style="margin-top:10px"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div></div>
+    <div class="panel panel-pad" style="margin-top:10px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="t-label">HW Dream Garage 2024</span><span class="tag tag-ok"><span class="ico">check</span>Complete</span></div><div class="track" style="margin-top:10px"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+    <div class="panel panel-pad" style="margin-top:10px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="t-label">HW Wagons 2023</span><span class="t-caption">2 / 5</span></div><div class="track" style="margin-top:10px"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div></div>
+    <div class="section-head"><h2 class="t-section" style="margin:0">Badges</h2><span class="t-caption">4 of 12</span></div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center">
+      <div><div style="width:64px;height:64px;margin:0 auto;border-radius:18px;background:var(--color-track);display:grid;place-items:center;color:var(--color-ink)"><span class="ico fill" style="font-size:30px">qr_code_scanner</span></div><div class="t-caption" style="margin-top:6px;color:var(--color-ink)">First scan</div></div>
+      <div><div style="width:64px;height:64px;margin:0 auto;border-radius:18px;background:var(--color-card-mainline);display:grid;place-items:center;color:#fff"><span class="ico fill" style="font-size:30px">directions_car</span></div><div class="t-caption" style="margin-top:6px;color:var(--color-ink)">100 cars</div></div>
+      <div><div style="width:64px;height:64px;margin:0 auto;border-radius:18px;background:var(--color-rare);display:grid;place-items:center;color:#fff"><span class="ico fill" style="font-size:30px">diamond</span></div><div class="t-caption" style="margin-top:6px;color:var(--color-ink)">Treasure hunter</div></div>
+      <div><div style="width:64px;height:64px;margin:0 auto;border-radius:18px;background:var(--color-surface);box-shadow:inset 0 0 0 2px var(--color-outline);display:grid;place-items:center;color:#9A9A94"><span class="ico" style="font-size:30px">lock</span></div><div class="t-caption" style="margin-top:6px">5 series</div></div>
+    </div>
+  </div>
+  <nav class="navbar"><a class="nav-item" href="#"><span class="pill"><span class="ico">home</span></span>Home</a><a class="nav-item" href="#"><span class="pill"><span class="ico">search</span></span>Search</a><a class="nav-item is-on" href="#"><span class="pill"><span class="ico">garage</span></span>Garage</a><a class="nav-item" href="#"><span class="pill"><span class="ico">person</span></span>Profile</a></nav>
+</div></section>
+
+<!-- 11 Wishlist -->
+<section class="slot" id="s11"><h2>11 · Garage › Wishlist</h2>
+<div class="phone">
+  <div class="status"><span>12:30</span><span style="display:flex;gap:4px"><span class="ico">wifi</span><span class="ico">signal_cellular_alt</span><span class="ico">battery_full</span></span></div>
+  <div style="padding:10px var(--gutter) 0"><h1 class="t-display" style="margin:0">My garage</h1><p class="t-body-sm" style="margin:6px 0 0">14 cars on your wishlist</p></div>
+  <div class="tabs" style="margin-top:10px"><button class="tab">Cars</button><button class="tab">Series</button><button class="tab is-on">Wishlist</button></div>
+  <div class="scroll" style="padding-top:14px">
+    <div class="card-grid">
+      <article class="bc bc--missing"><div class="bc-tab"></div><span class="bc-num">8/10</span><div class="bc-body"><div class="bc-bubble"><svg class="car" viewBox="0 0 200 80" style="--body:#1E4FD8"><use href="#c-coupe"/></svg></div><div class="bc-meta"><span class="bc-tn">GRX61</span><p class="bc-name">Skyline GT‑R</p><span class="bc-series">HW Turbo 2022</span></div></div></article>
+      <article class="bc bc--missing"><div class="bc-tab"></div><span class="bc-num">STH</span><div class="bc-body"><div class="bc-bubble"><svg class="car" viewBox="0 0 200 80" style="--body:#E4002B"><use href="#c-muscle"/></svg></div><div class="bc-meta"><span class="bc-tn">HKJ55 · 2024</span><p class="bc-name">'67 Camaro</p><div class="bc-foot"><span class="tag tag-rare">Super Treasure Hunt</span></div></div></div></article>
+    </div>
+    <ul class="list panel" style="margin-top:14px">
+      <li class="row"><span class="thumb" style="--card:var(--color-card-green)"><div><svg class="car" viewBox="0 0 200 80" style="--body:#2C7A35"><use href="#c-truck"/></svg></div></span><div class="grow"><div class="title">Ford F-150 Lightning</div><div class="sub">Listed on Amazon.in · affiliate link</div></div><a class="btn btn-tonal" style="min-height:48px;padding:0 16px" href="#">Find it</a></li>
+      <li class="row"><span class="thumb"><div><svg class="car" viewBox="0 0 200 80" style="--body:#F2B705"><use href="#c-wagon"/></svg></div></span><div class="grow"><div class="title">'71 Datsun 510 Wagon</div><div class="sub">Not listed right now</div></div><span class="tag tag-quiet">Waiting</span></li>
+    </ul>
+  </div>
+  <nav class="navbar"><a class="nav-item" href="#"><span class="pill"><span class="ico">home</span></span>Home</a><a class="nav-item" href="#"><span class="pill"><span class="ico">search</span></span>Search</a><a class="nav-item is-on" href="#"><span class="pill"><span class="ico">garage</span></span>Garage</a><a class="nav-item" href="#"><span class="pill"><span class="ico">person</span></span>Profile</a></nav>
+</div></section>
+
+<!-- 12 Empty garage -->
+<section class="slot" id="s12"><h2>12 · Garage (empty)</h2>
+<div class="phone">
+  <div class="status"><span>12:30</span><span style="display:flex;gap:4px"><span class="ico">wifi</span><span class="ico">signal_cellular_alt</span><span class="ico">battery_full</span></span></div>
+  <div style="padding:10px var(--gutter) 0"><h1 class="t-display" style="margin:0">My garage</h1><p class="t-body-sm" style="margin:6px 0 0">No cars yet</p></div>
+  <div class="tabs" style="margin-top:10px"><button class="tab is-on">Cars</button><button class="tab">Series</button><button class="tab">Wishlist</button></div>
+  <div class="scroll" style="display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:56px">
+    <article class="bc bc--missing" style="width:170px"><div class="bc-tab"></div><span class="bc-num">1</span><div class="bc-body"><div class="bc-bubble"><span class="ico" style="font-size:44px;color:#9A9A94">add</span></div><div class="bc-meta"><p class="bc-name">Your first car</p></div></div></article>
+    <h2 class="t-headline" style="margin:28px 0 8px">Start your wall</h2>
+    <p class="t-body-sm" style="margin:0 0 22px;max-width:30ch">Scan a card or search by name. Each car you add lands here as its own card.</p>
+    <button class="btn btn-primary btn-lg"><span class="ico">qr_code_scanner</span>Scan your first car</button>
+    <button class="btn btn-text" style="margin-top:6px">Search by name</button>
+  </div>
+  <nav class="navbar"><a class="nav-item" href="#"><span class="pill"><span class="ico">home</span></span>Home</a><a class="nav-item" href="#"><span class="pill"><span class="ico">search</span></span>Search</a><a class="nav-item is-on" href="#"><span class="pill"><span class="ico">garage</span></span>Garage</a><a class="nav-item" href="#"><span class="pill"><span class="ico">person</span></span>Profile</a></nav>
+</div></section>
+
+<!-- 13 Upload photo -->
+<section class="slot" id="s13"><h2>13 · Add a collector photo</h2>
+<div class="phone">
+  <div class="status"><span>12:30</span><span style="display:flex;gap:4px"><span class="ico">wifi</span><span class="ico">signal_cellular_alt</span><span class="ico">battery_full</span></span></div>
+  <div class="appbar"><button class="icon-btn" aria-label="Close"><span class="ico">close</span></button><h1 class="t-title grow">Add a photo</h1></div>
+  <div class="scroll" style="display:flex;flex-direction:column;padding-bottom:28px">
+    <div style="position:relative;aspect-ratio:4/3;border-radius:16px;background:#CFC9BE;display:grid;place-items:center;overflow:hidden"><svg class="car" viewBox="0 0 200 80" style="--body:#E4002B;width:78%"><use href="#c-coupe"/></svg><button class="btn btn-tonal" style="position:absolute;right:10px;bottom:10px;min-height:48px;background:rgb(255 255 255 / .9)"><span class="ico">crop</span>Crop</button></div>
+    <div class="panel" style="margin-top:14px;display:flex;align-items:center;gap:12px;padding:10px 16px"><span class="thumb"><div><svg class="car" viewBox="0 0 200 80" style="--body:#E4002B"><use href="#c-coupe"/></svg></div></span><div style="flex:1;min-width:0"><div class="t-label">Skyline GT‑R (BNR34)</div><div class="t-caption">HTB12 · 2024</div></div><a href="#" class="t-label" style="text-decoration:none">Change</a></div>
+    <div style="display:grid;gap:14px;margin-top:18px">
+      <div class="check"><span class="box"><span class="ico">check</span></span><span>I took this photo myself.</span></div>
+      <div class="check"><span class="box off"></span><span>I am 18 or older, or a parent says it's OK.</span></div>
+    </div>
+    <div class="notice notice-info" style="margin-top:18px"><span class="ico">schedule</span><span>We check every photo before it goes public, usually within 2 days. Faces and number plates are not allowed.</span></div>
+    <div style="flex:1"></div>
+    <button class="btn btn-lg btn-block is-disabled" disabled>Send for review</button>
+    <p class="t-caption" style="text-align:center;margin:8px 0 0">Tick both boxes to send.</p>
+  </div>
+</div></section>
+
+<!-- 14 My photos status -->
+<section class="slot" id="s14"><h2>14 · My photos (review status)</h2>
+<div class="phone">
+  <div class="status"><span>12:30</span><span style="display:flex;gap:4px"><span class="ico">wifi</span><span class="ico">signal_cellular_alt</span><span class="ico">battery_full</span></span></div>
+  <div class="appbar"><button class="icon-btn" aria-label="Back"><span class="ico">arrow_back</span></button><h1 class="t-title grow">My photos</h1></div>
+  <div class="scroll">
+    <ul class="list panel">
+      <li class="row"><span style="width:56px;height:56px;border-radius:10px;background:#CFC9BE;display:grid;place-items:center;flex:none"><svg class="car" viewBox="0 0 200 80" style="--body:#E4002B;width:86%"><use href="#c-coupe"/></svg></span><div class="grow"><div class="title">Skyline GT‑R (BNR34)</div><div class="sub">Sent today</div></div><span class="tag tag-warn">In review</span></li>
+      <li class="row"><span style="width:56px;height:56px;border-radius:10px;background:#C8D2DA;display:grid;place-items:center;flex:none"><svg class="car" viewBox="0 0 200 80" style="--body:#6F757E;width:86%"><use href="#c-rod"/></svg></span><div class="grow"><div class="title">Bone Shaker</div><div class="sub">Live since 12 Dec</div></div><span class="tag tag-ok">Live</span></li>
+      <li class="row" style="align-items:flex-start"><span style="width:56px;height:56px;border-radius:10px;background:#D9D4CC;display:grid;place-items:center;flex:none"><svg class="car" viewBox="0 0 200 80" style="--body:#1E4FD8;width:86%"><use href="#c-wedge"/></svg></span><div class="grow"><div class="title">Twin Mill</div><div class="sub">Not approved: the car is too small in the photo. Try a closer shot.</div><a href="#" class="t-label" style="display:inline-block;margin-top:8px;text-decoration:none">Try again</a></div><span class="tag tag-err">Not approved</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<!-- 15 Deals -->
+<section class="slot" id="s15"><h2>15 · Deals</h2>
+<div class="phone">
+  <div class="status"><span>12:30</span><span style="display:flex;gap:4px"><span class="ico">wifi</span><span class="ico">signal_cellular_alt</span><span class="ico">battery_full</span></span></div>
+  <div class="appbar"><button class="icon-btn" aria-label="Back"><span class="ico">arrow_back</span></button><h1 class="t-title grow">Deals</h1></div>
+  <div class="scroll">
+    <div class="notice notice-quiet"><span class="ico">info</span><span>These are affiliate links. We may earn a commission; your price stays the same. Prices come from the store and can change.</span></div>
+    <div class="chips" style="margin-top:14px"><button class="chip is-on">On my wishlist</button><button class="chip">Amazon.in</button><button class="chip">Flipkart</button><button class="chip">5-packs</button></div>
+    <ul class="list panel" style="margin-top:14px">
+      <li class="row"><span class="thumb"><div><svg class="car" viewBox="0 0 200 80" style="--body:#1E4FD8"><use href="#c-coupe"/></svg></div></span><div class="grow"><div class="title">Skyline GT‑R (BNR34)</div><div class="sub">₹199 on Amazon.in · checked 2 h ago</div></div><span class="ico end">open_in_new</span></li>
+      <li class="row"><span class="thumb" style="--card:var(--color-card-green)"><div><svg class="car" viewBox="0 0 200 80" style="--body:#2C7A35"><use href="#c-truck"/></svg></div></span><div class="grow"><div class="title">Ford F-150 Lightning</div><div class="sub">₹179 on Flipkart · checked 5 h ago</div></div><span class="ico end">open_in_new</span></li>
+      <li class="row"><span class="thumb" style="--card:var(--color-card-black)"><div><svg class="car" viewBox="0 0 200 80" style="--body:#C9C9C4"><use href="#c-rod"/></svg></div></span><div class="grow"><div class="title">Bone Shaker (Premium)</div><div class="sub">₹649 on Amazon.in · checked 1 d ago</div></div><span class="ico end">open_in_new</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<!-- 16 Profile & settings -->
+<section class="slot" id="s16"><h2>16 · Profile &amp; settings</h2>
+<div class="phone">
+  <div class="status"><span>12:30</span><span style="display:flex;gap:4px"><span class="ico">wifi</span><span class="ico">signal_cellular_alt</span><span class="ico">battery_full</span></span></div>
+  <div class="scroll" style="padding-top:12px;padding-bottom:90px">
+    <div style="display:flex;align-items:center;gap:14px"><span class="avatar" style="width:56px;height:56px;font-size:18px">SC</span><div><h1 class="t-title" style="margin:0">Sample Collector</h1><div class="t-caption">Signed in with Google</div></div></div>
+    <div class="panel panel-pad" style="margin-top:18px">
+      <div style="display:flex;justify-content:space-between"><span class="t-label">Scans today</span><span class="t-caption">18 of 60 used</span></div>
+      <div style="height:8px;border-radius:4px;background:var(--color-surface-2);margin-top:10px;overflow:hidden"><div style="width:30%;height:100%;background:var(--color-track);border-radius:4px"></div></div>
+      <p class="t-caption" style="margin:8px 0 0">Photo matching: 4 of 15 used. Resets at midnight.</p>
+    </div>
+    <ul class="list panel" style="margin-top:14px">
+      <li class="row" style="min-height:56px"><span class="ico">photo_library</span><div class="grow"><div class="title">My photos</div></div><span class="tag tag-warn">1 in review</span></li>
+      <li class="row" style="min-height:56px"><span class="ico">sell</span><div class="grow"><div class="title">Deals</div></div><span class="ico end">chevron_right</span></li>
+      <li class="row" style="min-height:56px"><span class="ico">notifications</span><div class="grow"><div class="title">Notifications</div></div><span class="ico end">chevron_right</span></li>
+      <li class="row" style="min-height:56px"><span class="ico">help</span><div class="grow"><div class="title">Help &amp; feedback</div></div><span class="ico end">chevron_right</span></li>
+      <li class="row" style="min-height:56px"><span class="ico">policy</span><div class="grow"><div class="title">Privacy &amp; terms</div></div><span class="ico end">chevron_right</span></li>
+    </ul>
+    <ul class="list panel" style="margin-top:14px">
+      <li class="row" style="min-height:56px"><span class="ico">logout</span><div class="grow"><div class="title">Sign out</div></div></li>
+      <li class="row" style="min-height:56px;color:var(--color-error)"><span class="ico">delete</span><div class="grow"><div class="title">Delete account and data</div></div></li>
+    </ul>
+    <p class="t-caption" style="margin:14px 2px 0">DieCast Garage is an independent fan app, not affiliated with or endorsed by Mattel. Version 1.0.0</p>
+  </div>
+  <nav class="navbar"><a class="nav-item" href="#"><span class="pill"><span class="ico">home</span></span>Home</a><a class="nav-item" href="#"><span class="pill"><span class="ico">search</span></span>Search</a><a class="nav-item" href="#"><span class="pill"><span class="ico">garage</span></span>Garage</a><a class="nav-item is-on" href="#"><span class="pill"><span class="ico">person</span></span>Profile</a></nav>
+</div></section>
+
+<!-- 17 Edit sheet -->
+<section class="slot" id="s17"><h2>17 · Edit copy (bottom sheet)</h2>
+<div class="phone">
+  <div class="status"><span>12:30</span><span style="display:flex;gap:4px"><span class="ico">wifi</span><span class="ico">signal_cellular_alt</span><span class="ico">battery_full</span></span></div>
+  <div style="padding:10px var(--gutter) 0"><h1 class="t-display" style="margin:0">My garage</h1><p class="t-body-sm" style="margin:6px 0 0">128 cars · 96 different castings</p></div>
+  <div class="scroll" style="padding-top:16px"><div class="card-grid">
+    <article class="bc"><div class="bc-tab"></div><span class="bc-num">3/10</span><div class="bc-body"><div class="bc-bubble"><svg class="car" viewBox="0 0 200 80" style="--body:#E4002B"><use href="#c-coupe"/></svg></div><div class="bc-meta"><span class="bc-tn">HTB12</span><p class="bc-name">Skyline GT‑R</p></div></div></article>
+    <article class="bc bc--black"><div class="bc-tab"></div><span class="bc-num">2/5</span><div class="bc-body"><div class="bc-bubble"><svg class="car" viewBox="0 0 200 80" style="--body:#C9C9C4"><use href="#c-rod"/></svg></div><div class="bc-meta"><span class="bc-tn">HCV04</span><p class="bc-name">Bone Shaker</p></div></div></article>
+  </div></div>
+  <div style="position:absolute;inset:0;background:rgb(20 20 20 / .32)"></div>
+  <div class="sheet" style="position:absolute;left:0;right:0;bottom:0">
+    <div class="sheet-handle"></div>
+    <h2 class="t-title" style="margin:0 0 4px">Skyline GT‑R (BNR34)</h2>
+    <p class="t-caption" style="margin:0 0 16px">HTB12 · 2024 · copy 3</p>
+    <p class="t-label" style="margin:0 0 8px">Condition</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="chip is-on"><span class="ico">check</span>Carded</button><button class="chip">Loose</button><button class="chip">Damaged card</button></div>
+    <div class="field" style="margin-top:16px"><label for="nt">Note (optional)</label><textarea id="nt">Found at DMart, Nahan</textarea></div>
+    <button class="btn btn-primary btn-lg btn-block" style="margin-top:16px">Save</button>
+    <button class="btn btn-text btn-block" style="margin-top:4px;color:var(--color-error)">Remove this copy</button>
+  </div>
+</div></section>
+
+<!-- 17b Snackbar after add -->
+<section class="slot" id="s17b"><h2>17b · Added (snackbar)</h2>
+<div class="phone">
+  <div class="status"><span>12:30</span><span style="display:flex;gap:4px"><span class="ico">wifi</span><span class="ico">signal_cellular_alt</span><span class="ico">battery_full</span></span></div>
+  <div style="padding:10px var(--gutter) 0"><h1 class="t-display" style="margin:0">My garage</h1><p class="t-body-sm" style="margin:6px 0 0">129 cars · 96 different castings</p></div>
+  <div class="scroll" style="padding-top:16px"><div class="card-grid">
+    <article class="bc bc-enter"><div class="bc-tab"></div><span class="bc-num">3/10</span><div class="bc-body"><div class="bc-bubble"><svg class="car" viewBox="0 0 200 80" style="--body:#E4002B"><use href="#c-coupe"/></svg></div><div class="bc-meta"><span class="bc-tn">HTB12</span><p class="bc-name">Skyline GT‑R</p><div class="bc-foot"><span class="tag tag-quiet">×3</span></div></div></div></article>
+    <article class="bc bc--black"><div class="bc-tab"></div><span class="bc-num">2/5</span><div class="bc-body"><div class="bc-bubble"><svg class="car" viewBox="0 0 200 80" style="--body:#C9C9C4"><use href="#c-rod"/></svg></div><div class="bc-meta"><span class="bc-tn">HCV04</span><p class="bc-name">Bone Shaker</p><div class="bc-foot"><span class="tag tag-quiet">Premium</span></div></div></div></article>
+  </div></div>
+  <div class="snackbar" style="position:absolute;left:16px;right:16px;bottom:96px"><span style="flex:1">Added to your garage</span><button class="btn btn-text">Undo</button></div>
+  <nav class="navbar"><a class="nav-item" href="#"><span class="pill"><span class="ico">home</span></span>Home</a><a class="nav-item" href="#"><span class="pill"><span class="ico">search</span></span>Search</a><a class="nav-item is-on" href="#"><span class="pill"><span class="ico">garage</span></span>Garage</a><a class="nav-item" href="#"><span class="pill"><span class="ico">person</span></span>Profile</a></nav>
+</div></section>
+
+<!-- 18 Desktop web: garage -->
+<section class="slot" id="s18" style="flex-basis:100%"><h2>18 · Website (desktop 1280) · Garage</h2>
+<div class="desk">
+  <nav class="rail" aria-label="Main">
+    <img src="../brand/app-icon.svg" width="48" height="48" alt="DieCast Garage" style="margin-bottom:8px;border-radius:12px">
+    <button class="fab" aria-label="Scan"><span class="ico">qr_code_scanner</span></button>
+    <a class="nav-item" href="#"><span class="pill"><span class="ico">home</span></span>Home</a>
+    <a class="nav-item" href="#"><span class="pill"><span class="ico">search</span></span>Search</a>
+    <a class="nav-item is-on" href="#"><span class="pill"><span class="ico">garage</span></span>Garage</a>
+    <a class="nav-item" href="#"><span class="pill"><span class="ico">sell</span></span>Deals</a>
+    <a class="nav-item" href="#"><span class="pill"><span class="ico">person</span></span>Profile</a>
+  </nav>
+  <div style="flex:1;display:flex;flex-direction:column;min-width:0">
+    <header style="display:flex;align-items:center;gap:16px;padding:20px 32px">
+      <a class="wordmark" href="#"><b>DieCast <span>Garage</span></b><i></i></a>
+      <label class="search" style="flex:1;max-width:560px;margin-left:24px"><span class="ico">search</span><input placeholder="Name, toy number or barcode"></label>
+      <div style="flex:1"></div><span class="avatar">SC</span>
+    </header>
+    <div style="display:flex;gap:28px;padding:0 32px;min-height:0;flex:1">
+      <div style="flex:1;min-width:0">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between"><div><h1 class="t-display" style="margin:0">My garage</h1><p class="t-body-sm" style="margin:6px 0 0">128 cars · 96 different castings</p></div><div class="seg"><button class="is-on">Recent</button><button>Name</button><button>Year</button></div></div>
+        <div class="tabs" style="margin-top:14px;max-width:420px"><button class="tab is-on">Cars</button><button class="tab">Series</button><button class="tab">Wishlist</button></div>
+        <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 16px;margin-top:18px">
+          <article class="bc"><div class="bc-tab"></div><span class="bc-num">3/10</span><div class="bc-body"><div class="bc-bubble"><svg class="car" viewBox="0 0 200 80" style="--body:#E4002B"><use href="#c-coupe"/></svg></div><div class="bc-meta"><span class="bc-tn">HTB12</span><p class="bc-name">Skyline GT‑R</p><div class="bc-foot"><span class="tag tag-quiet">×2</span></div></div></div></article>
+          <article class="bc bc--rare"><div class="bc-tab"></div><span class="bc-num">TH</span><div class="bc-body"><div class="bc-bubble"><svg class="car" viewBox="0 0 200 80" style="--body:#F2B705"><use href="#c-muscle"/></svg></div><div class="bc-meta"><span class="bc-tn">HKJ19</span><p class="bc-name">Custom Camaro</p><div class="bc-foot"><span class="tag tag-quiet">Treasure Hunt</span></div></div></div></article>
+          <article class="bc bc--black"><div class="bc-tab"></div><span class="bc-num">2/5</span><div class="bc-body"><div class="bc-bubble"><svg class="car" viewBox="0 0 200 80" style="--body:#C9C9C4"><use href="#c-rod"/></svg></div><div class="bc-meta"><span class="bc-tn">HCV04</span><p class="bc-name">Bone Shaker</p><div class="bc-foot"><span class="tag tag-quiet">Premium</span></div></div></div></article>
+          <article class="bc"><div class="bc-tab"></div><span class="bc-num">5/5</span><div class="bc-body"><div class="bc-bubble"><svg class="car" viewBox="0 0 200 80" style="--body:#1E4FD8"><use href="#c-wedge"/></svg></div><div class="bc-meta"><span class="bc-tn">HKK42</span><p class="bc-name">Twin Mill</p><div class="bc-foot"><span class="tag tag-quiet">Loose</span></div></div></div></article>
+          <article class="bc"><div class="bc-tab"></div><span class="bc-num">7/10</span><div class="bc-body"><div class="bc-bubble"><svg class="car" viewBox="0 0 200 80" style="--body:#7FD1C8"><use href="#c-wagon"/></svg></div><div class="bc-meta"><span class="bc-tn">HKG81</span><p class="bc-name">'71 Datsun 510</p><div class="bc-foot"><span class="tag tag-quiet">×1</span></div></div></div></article>
+          <article class="bc"><div class="bc-tab"></div><span class="bc-num">4/10</span><div class="bc-body"><div class="bc-bubble"><svg class="car" viewBox="0 0 200 80" style="--body:#2C7A35"><use href="#c-truck"/></svg></div><div class="bc-meta"><span class="bc-tn">HKH77</span><p class="bc-name">F-150 Lightning</p><div class="bc-foot"><span class="tag tag-quiet">×1</span></div></div></div></article>
+          <article class="bc"><div class="bc-tab"></div><span class="bc-num">9/10</span><div class="bc-body"><div class="bc-bubble"><svg class="car" viewBox="0 0 200 80" style="--body:#F2B705"><use href="#c-muscle"/></svg></div><div class="bc-meta"><span class="bc-tn">HCW22</span><p class="bc-name">'68 Camaro</p><div class="bc-foot"><span class="tag tag-quiet">×1</span></div></div></div></article>
+          <article class="bc bc--black"><div class="bc-tab"></div><span class="bc-num">3/5</span><div class="bc-body"><div class="bc-bubble"><svg class="car" viewBox="0 0 200 80" style="--body:#1E4FD8"><use href="#c-coupe"/></svg></div><div class="bc-meta"><span class="bc-tn">HCJ88</span><p class="bc-name">Skyline R33</p><div class="bc-foot"><span class="tag tag-quiet">Premium</span></div></div></div></article>
+          <article class="bc"><div class="bc-tab"></div><span class="bc-num">1/10</span><div class="bc-body"><div class="bc-bubble"><svg class="car" viewBox="0 0 200 80" style="--body:#6F757E"><use href="#c-rod"/></svg></div><div class="bc-meta"><span class="bc-tn">HKC05</span><p class="bc-name">Rodger Dodger</p><div class="bc-foot"><span class="tag tag-quiet">×3</span></div></div></div></article>
+          <article class="bc"><div class="bc-tab"></div><span class="bc-num">6/10</span><div class="bc-body"><div class="bc-bubble"><svg class="car" viewBox="0 0 200 80" style="--body:#E4002B"><use href="#c-wedge"/></svg></div><div class="bc-meta"><span class="bc-tn">HKK10</span><p class="bc-name">Deora II</p><div class="bc-foot"><span class="tag tag-quiet">×1</span></div></div></div></article>
+        </div>
+      </div>
+      <aside style="width:300px;flex:none;display:grid;gap:14px;align-content:start">
+        <div class="panel panel-pad"><span class="t-section">Series in progress</span>
+          <div style="margin-top:14px"><div style="display:flex;justify-content:space-between"><span class="t-label">HW J-Imports</span><span class="t-caption">7 / 10</span></div><div class="track" style="margin-top:8px"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div></div>
+          <div style="margin-top:14px"><div style="display:flex;justify-content:space-between"><span class="t-label">HW Wagons</span><span class="t-caption">2 / 5</span></div><div class="track" style="margin-top:8px"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div></div>
+        </div>
+        <div class="panel panel-pad"><span class="t-section">Get the app</span><p class="t-body-sm" style="margin:8px 0 12px">Scanning works best on your phone in the shop.</p><a class="btn btn-outline btn-block" href="#"><span class="ico">android</span>Get it on Google Play</a></div>
+      </aside>
+    </div>
+  </div>
+</div></section>
+
+<!-- 19 Desktop web: car detail -->
+<section class="slot" id="s19" style="flex-basis:100%"><h2>19 · Website (desktop 1280) · Car detail</h2>
+<div class="desk">
+  <nav class="rail" aria-label="Main">
+    <img src="../brand/app-icon.svg" width="48" height="48" alt="DieCast Garage" style="margin-bottom:8px;border-radius:12px">
+    <button class="fab" aria-label="Scan" style="background:var(--color-track-soft);color:var(--color-on-track-soft);box-shadow:none"><span class="ico">qr_code_scanner</span></button>
+    <a class="nav-item" href="#"><span class="pill"><span class="ico">home</span></span>Home</a>
+    <a class="nav-item is-on" href="#"><span class="pill"><span class="ico">search</span></span>Search</a>
+    <a class="nav-item" href="#"><span class="pill"><span class="ico">garage</span></span>Garage</a>
+    <a class="nav-item" href="#"><span class="pill"><span class="ico">sell</span></span>Deals</a>
+    <a class="nav-item" href="#"><span class="pill"><span class="ico">person</span></span>Profile</a>
+  </nav>
+  <div style="flex:1;min-width:0;padding:20px 32px">
+    <header style="display:flex;align-items:center;gap:16px"><a class="btn btn-text" href="#" style="padding-left:0"><span class="ico">arrow_back</span>Search results</a><div style="flex:1"></div><button class="btn btn-outline"><span class="ico">favorite</span>Wishlist</button><button class="btn btn-outline"><span class="ico">share</span>Share</button></header>
+    <div style="display:grid;grid-template-columns:420px 1fr;gap:40px;margin-top:20px">
+      <article class="bc bc--hero is-owned" style="align-self:start"><div class="bc-tab"></div><span class="bc-num">3/10</span><div class="bc-body"><div class="bc-bubble"><svg class="car" viewBox="0 0 200 80" style="--body:#E4002B"><use href="#c-coupe"/></svg></div><div class="bc-meta"><span class="bc-tn">HTB12 · 2024</span><p class="bc-name">Nissan Skyline GT‑R (BNR34)</p><span class="bc-series">HW J-Imports · Mainline</span></div></div></article>
+      <div style="display:grid;gap:16px;align-content:start;max-width:640px">
+        <div class="panel" style="display:flex;align-items:center;gap:12px;padding:12px 12px 12px 18px"><div style="flex:1"><div class="t-label">In your garage</div><div class="t-caption">1 carded · 1 loose</div></div><div class="stepper"><button aria-label="Remove one"><span class="ico">remove</span></button><output>2</output><button aria-label="Add one"><span class="ico">add</span></button></div></div>
+        <dl class="panel" style="margin:0;display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden">
+          <div style="padding:14px 18px"><dt class="t-caption">Toy number</dt><dd class="t-code" style="margin:6px 0 0">HTB12</dd></div>
+          <div style="padding:14px 18px;border-left:1px solid var(--color-outline-soft)"><dt class="t-caption">Year</dt><dd class="t-label" style="margin:6px 0 0">2024</dd></div>
+          <div style="padding:14px 18px;border-left:1px solid var(--color-outline-soft)"><dt class="t-caption">Series</dt><dd class="t-label" style="margin:6px 0 0">3 of 10</dd></div>
+          <div style="padding:14px 18px;border-left:1px solid var(--color-outline-soft)"><dt class="t-caption">Colour</dt><dd class="t-label" style="margin:6px 0 0">Red</dd></div>
+        </dl>
+        <div><div class="section-head" style="margin:8px 0 10px"><h2 class="t-section" style="margin:0">Buy</h2><span class="t-caption">Affiliate links</span></div>
+        <ul class="list panel"><li class="row" style="min-height:64px"><span class="ico" style="color:var(--color-ink-2)">storefront</span><div class="grow"><div class="title">Amazon.in</div><div class="sub">Price shown on the store</div></div><a class="btn btn-tonal" href="#">Open<span class="ico" style="font-size:18px">open_in_new</span></a></li><li class="row" style="min-height:64px"><span class="ico" style="color:var(--color-ink-2)">storefront</span><div class="grow"><div class="title">Flipkart</div><div class="sub">Price shown on the store</div></div><a class="btn btn-tonal" href="#">Open<span class="ico" style="font-size:18px">open_in_new</span></a></li></ul>
+        <p class="t-caption" style="margin:8px 2px 0">We may earn a commission when you buy through these links. It does not change the price.</p></div>
+        <div><div class="section-head" style="margin:8px 0 10px"><h2 class="t-section" style="margin:0">Other versions</h2><a href="#">All 6</a></div>
+          <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px">
+            <article class="bc bc--missing"><div class="bc-tab"></div><span class="bc-num">8/10</span><div class="bc-body"><div class="bc-bubble"><svg class="car" viewBox="0 0 200 80" style="--body:#1E4FD8"><use href="#c-coupe"/></svg></div><div class="bc-meta"><span class="bc-tn">GRX61 · 2022</span><p class="bc-name">Blue, HW Turbo</p></div></div></article>
+            <article class="bc bc--black"><div class="bc-tab"></div><span class="bc-num">1/5</span><div class="bc-body"><div class="bc-bubble"><svg class="car" viewBox="0 0 200 80" style="--body:#C9C9C4"><use href="#c-coupe"/></svg></div><div class="bc-meta"><span class="bc-tn">HCJ88 · 2023</span><p class="bc-name">Silver, Premium</p></div></div></article>
+            <div style="aspect-ratio:1;border-radius:12px;background:#D9D4CC;display:grid;place-items:center;align-self:end"><svg class="car" viewBox="0 0 200 80" style="--body:#E4002B;width:80%"><use href="#c-coupe"/></svg></div>
+            <button style="aspect-ratio:1;border-radius:12px;border:2px dashed var(--color-outline);background:var(--color-surface);display:grid;place-items:center;color:var(--color-ink-2);cursor:pointer;align-self:end" aria-label="Add a collector photo"><span class="ico" style="font-size:32px">add_a_photo</span></button>
+          </div>
+          <p class="t-caption" style="margin:8px 2px 0">Last two tiles: collector photos (one approved, add your own).</p>
+        </div>
+        <div><div class="section-head" style="margin:8px 0 10px"><h2 class="t-section" style="margin:0">HW J-Imports 2024</h2><span class="t-caption">7 of 10</span></div><div class="track"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+</main>
+</body>
+</html>

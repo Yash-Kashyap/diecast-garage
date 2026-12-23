@@ -25,3 +25,8 @@ test-photos/
 apk-analysis/
 waink-analysis/
 device-db/
+
+# Design review artifacts (local only)
+.impeccable/review/
+.impeccable/mocks/
+design/prototype/_rows/
