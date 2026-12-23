@@ -1,0 +1,27 @@
+# Secrets and local config: never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.jks
+*.keystore
+keys.txt
+.dev.vars
+.wrangler/
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+.astro/
+*.log
+
+# Local tooling
+supabase/.temp/
+supabase/.branches/
+
+# Test photos and analysis material must never be committed
+test-photos/
+apk-analysis/
+waink-analysis/
+device-db/

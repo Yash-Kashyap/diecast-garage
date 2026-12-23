@@ -1,0 +1,10 @@
+{
+  "name": "diecast-garage-tools",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Migration runner and database security tests. Run with node directly (the project path contains an ampersand, so npm run scripts are unreliable).",
+  "dependencies": {
+    "pg": "^8.13.0"
+  }
+}
