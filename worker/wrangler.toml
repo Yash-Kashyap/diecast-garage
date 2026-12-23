@@ -1,0 +1,21 @@
+name = "diecast-garage-api"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# Public, non-secret settings. Secrets are set with `wrangler secret put` and never live in this file:
+#   SUPABASE_SECRET_KEY, GEMINI_API_KEY, OPENROUTER_API_KEY (optional)
+[vars]
+SUPABASE_URL = "https://ooaiqivhqtmlwsekbnrd.supabase.co"
+# Model names change often: verify with `node tools/gemini-models.mjs`. Benchmarked 2026-12-23 on a test image: gemini-3.5-flash-lite 1.3-3 s, 3.1-flash-lite 1.2-2.2 s, *-latest alias 7-11 s, 2.5 models no longer available to new accounts. Re-benchmark on the real test photos before launch.
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+GEMINI_MODEL_FALLBACK = "gemini-3.1-flash-lite"
+# "minimal" keeps Gemini 3 scans fast (about 1-3 s). Set to "" to disable.
+GEMINI_THINKING_LEVEL = "minimal"
+OPENROUTER_MODEL = ""
+# Daily limits per user (anonymous users get the lower numbers) and a global safety cap on vision calls.
+SCAN_DAILY_LIMIT = "60"
+VISION_DAILY_LIMIT = "15"
+VISION_GLOBAL_DAILY_CAP = "400"
+# Comma separated browser origins allowed to call the API (the website). Empty = no browser access.
+ALLOWED_ORIGINS = ""
